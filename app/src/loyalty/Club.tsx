@@ -28,7 +28,7 @@ export function Backup({recipes,book,onRestore}:{recipes:Recipe[];book:Book;onRe
  }
  return <details className="club-fold"><summary>Kartımı başka telefonda aç</summary><p>Damgaların, ikramların ve tarif defterin aynı özel kodla taşınır. Yeni tarifler eklediğinde yedeği güncelle.</p>
   <div className="club-actions"><button disabled={busy} onClick={()=>{setMode('backup');setMsg('');setSaved('')}}>Yedekle</button><button disabled={busy} onClick={()=>{setMode('restore');setMsg('');setOk(false);setSaved('')}}>Yedeği aç</button></div>
-  {mode==='backup'&&<><p>{recipes.length} kayıtlı tarif yedeklenecek. Kodunu bilen kişi kartını ve ikramlarını açabilir.</p><button disabled={busy} onClick={submit}>Yedeğimi kaydet</button></>}
+  {mode==='backup'&&<><p>{recipes.length} kayıtlı tarif, tarif adları ve notlarıyla birlikte sunucuya kaydedilecek. Kodunu bilen kişi kartını ve ikramlarını açabilir.</p><button disabled={busy} onClick={submit}>Yedeğimi kaydet</button></>}
   {saved&&<label>Özel yedek kodun<input readOnly value={saved} onFocus={e=>e.target.select()}/></label>}
   {mode==='restore'&&<form onSubmit={e=>{e.preventDefault();void submit()}}><label>Özel yedek kodu<input value={code} autoComplete="off" spellCheck={false} maxLength={44} onChange={e=>setCode(e.target.value)}/></label>
    {book.total>0&&<label className="club-check"><input type="checkbox" checked={ok} onChange={e=>setOk(e.target.checked)}/>Bu telefondaki mevcut kartın yerine yedekteki kartı aç. Mevcut kartıma dönmek için yedek kodunu sakladım.</label>}

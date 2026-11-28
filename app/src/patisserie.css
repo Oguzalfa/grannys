@@ -436,3 +436,22 @@
   .granny-app .spread-heading .film-link span {display:none;}
   .granny-app .spread-heading .film-link svg {background:#720d3c;color:#fff5df;border:1px solid #ffcad6;}
 }
+
+.granny-app .food-information {
+  background: #fff5f8;
+  border-inline-start: 3px solid #b71861;
+  border-radius: 4px 12px 12px 4px;
+  color: #51213a;
+  margin-block: 1rem;
+  padding: .8rem 1rem;
+  overflow-wrap: anywhere;
+}
+.granny-app .food-information h3 { margin: 0; font-size: 1rem; }
+.granny-app .food-information p,
+.granny-app .extra-information p,
+.granny-app .price-information p { margin: .35rem 0; font-size: .9rem; line-height: 1.5; }
+.granny-app .ingredient-allergen { color: #7c184a; font-size: .75rem; line-height: 1.35; }
+.granny-app .extra-row details { font-size: .88rem; color: #672746; }
+.granny-app .extra-row summary { cursor: pointer; padding-block: .35rem; }
+.granny-app .extra-information strong { display: inline; font: inherit; font-weight: 700; }
+.granny-app p.price-information { color: #662740; font-size: .9rem; line-height: 1.5; }

@@ -102,7 +102,7 @@ export const products: Product[] = [
     price: 450,
     photo: '/assets/products/kumpir.webp',
     options: [
-      { id: 'plain-kumpir', name: 'Sade Kumpir', description: 'Malzeme kapsamı ve farkları şubede teyit edilir', price: 370, image: '/assets/products/kumpir.webp' },
+      { id: 'plain-kumpir', name: 'Sade Kumpir', description: 'Tereyağı ve kaşarlı fırın patates', price: 370, image: '/assets/products/kumpir.webp' },
       { id: 'granny-kumpir', name: 'Granny’s Kumpir', description: 'Sevdiğin malzemelerle', price: 450, image: '/assets/products/kumpir.webp' },
       { id: 'grandma-kumpir', name: 'Büyükanne Kumpir', description: 'Doyurucu bir mola', price: 520, image: '/assets/products/kumpir.webp' },
       { id: 'kumpir-box', name: 'Kumpir Box', description: 'Kutuda sıcacık mutluluk', price: 550, image: '/assets/products/kumpir.webp' },
@@ -122,7 +122,7 @@ export const chocolates: Option[] = [
 ]
 
 export const fruits: Option[] = [
-  { id: 'strawberry', name: 'Çilek', description: 'Taptaze bir dokunuş', image: ingredient('strawberry') },
+  { id: 'strawberry', name: 'Çilek', description: 'Hafif mayhoş', image: ingredient('strawberry') },
   { id: 'banana', name: 'Muz', description: 'Tatlı bir klasik', image: ingredient('banana') },
   { id: 'kiwi', name: 'Kivi', description: 'Ferah ve hafif ekşi', image: ingredient('kiwi') },
   { id: 'pineapple', name: 'Ananas', description: 'Tropik bir lezzet', image: ingredient('pineapple') },
@@ -134,19 +134,19 @@ export const toppings: Option[] = [
   { id: 'peanut', name: 'Kavrulmuş yer fıstığı', description: 'Kavrulmuş ve çıtır', color: '#C89A58', image: ingredient('peanut') },
   { id: 'lotus', name: 'Lotus bisküvi', description: 'Karamelli çıtırlık', color: '#BB7039', image: ingredient('lotus') },
   { id: 'hazelnut', name: 'Fındık', description: 'Kavrulmuş lezzet', color: '#AA773C', image: ingredient('hazelnut') },
-  { id: 'walnut', name: 'Ceviz', description: 'Doğal ve kıtır', color: '#916440', image: ingredient('walnut') },
+  { id: 'walnut', name: 'Ceviz', description: 'İri taneli ve kıtır', color: '#916440', image: ingredient('walnut') },
   { id: 'haribo', name: 'Haribo', description: 'Renkli bir dokunuş', color: '#EF7855', image: ingredient('haribo') },
 ]
 
 export const specials: Option[] = [
-  { id: 'milk-jam', name: 'Ev yapımı süt reçeli', description: 'İpeksi son dokunuş', color: '#B97B47', image: ingredient('chocolate') },
+  { id: 'milk-jam', name: 'Süt reçeli', description: 'İpeksi son dokunuş', color: '#B97B47', image: ingredient('chocolate') },
   { id: 'magnolia', name: 'Magnolya kreması', description: 'Kadifemsi ve hafif', color: '#F5E7B8', image: ingredient('chocolate') },
   { id: 'chestnut', name: 'Kestane şekeri', description: 'Tatlı bir klasik', color: '#82512E', image: ingredient('chestnut') },
-  { id: 'brownie', name: 'Ev yapımı brownie', description: 'Yoğun çikolatalı', color: '#44241C', image: ingredient('brownie') },
+  { id: 'brownie', name: 'Brownie', description: 'Yoğun çikolatalı', color: '#44241C', image: ingredient('brownie') },
 ]
 
 export const savory: Option[] = [
-  { id: 'corn', name: 'Mısır', description: 'Tatlı ve taze', image: ingredient('corn') },
+  { id: 'corn', name: 'Mısır', description: 'Tatlı mısır taneleri', image: ingredient('corn') },
   { id: 'pickle', name: 'Kornişon', description: 'Çıtır ve ekşi', image: ingredient('pickle') },
   { id: 'olive', name: 'Zeytin', description: 'Dengeli bir lezzet', image: ingredient('olive') },
   { id: 'carrot', name: 'Havuç', description: 'Renkli bir dokunuş', image: ingredient('carrot') },
@@ -198,7 +198,7 @@ export function getSteps(category: Category): MenuStep[] {
   }
   if (category === 'kumpir') return [
     base,
-    { id: 'filling', label: 'Malzemeler', title: 'İçine neler koyalım?', description: 'İçine eklemek istediklerini seç. Dahil malzemeler ve olası fiyat farkları şubede teyit edilir.', limit: null, options: savory },
+    { id: 'filling', label: 'Malzemeler', title: 'İçine neler koyalım?', description: 'İçine eklemek istediklerini seç. Şubede tabana dahil olan çeşitleri öğrenebilirsin. Ekstra kumpir malzemesi 50 ₺.', limit: null, options: savory },
     { id: 'extras', label: 'Ekstralar', title: 'Son dokunuş senin.', description: 'Dilersen ekstra kaşar veya tereyağı ekle. Her biri +50 ₺.', limit: null, options: extras },
   ]
   if (category === 'box') return [base, fruitStep, chocolateStep, toppingStep]
@@ -286,9 +286,9 @@ export const allMenu: Record<string, MenuItem[]> = {
     { name: 'Kumru', price: 450 },
   ],
   Ekstralar: [
-    { name: 'Ekstra çikolata', price: 75, description: 'Ürününe ilave çikolata; çeşitleri şubede seçilir.' },
+    { name: 'Ekstra çikolata', price: 75, description: 'Ürüne ek bir çikolata seçimi.' },
     { name: 'Ekstra süsleme', price: 50, description: 'Ürününe ilave süsleme seçimi.' },
-    { name: 'Ekstra kumpir malzeme', price: 50, description: 'Kumpire ilave malzeme; ek ücretli seçimler şubede teyit edilir.' },
+    { name: 'Ekstra kumpir malzeme', price: 50, description: 'Kumpire ek bir malzeme seçimi.' },
     { name: 'Ekstra kaşar peyniri', price: 50, description: 'Kumpire ek kaşar peyniri.' },
     { name: 'Ekstra tereyağı', price: 50, description: 'Kumpire ek tereyağı.' },
   ],
@@ -300,7 +300,7 @@ const recipePending = 'Şube reçetesi teyidi bekleniyor.'
 const sweetChoices = [...chocolates, ...fruits, ...toppings, ...specials].map((option) => option.name)
 const boxChoices = [...fruits, ...chocolates, ...toppings].map((option) => option.name)
 const kumpirChoices = [...savory, ...extras].map((option) => option.name)
-const kumpirRuleNote = 'Tereyağı ve kaşarlı patates tabanı. Malzeme kapsamı ve olası fiyat farkları şubede teyit edilir.'
+const kumpirRuleNote = 'Tereyağı ve kaşarlı patates tabanı. Ekstra kumpir malzemesi 50 ₺.'
 
 /** The 27 printed products. The five printed extras remain in allMenu.Ekstralar.
  * A priced catalogue entry does not imply a verified configurable recipe.
@@ -335,10 +335,10 @@ export const catalogue: CatalogueItem[] = [
       "Fındık",
       "Ceviz",
       "Haribo",
-      "Ev yapımı süt reçeli",
+      "Süt reçeli",
       "Magnolya kreması",
       "Kestane şekeri",
-      "Ev yapımı brownie"
+      "Brownie"
     ],
     "configurable": true,
     "baseId": "granny-waffle",
@@ -396,10 +396,10 @@ export const catalogue: CatalogueItem[] = [
       "Fındık",
       "Ceviz",
       "Haribo",
-      "Ev yapımı süt reçeli",
+      "Süt reçeli",
       "Magnolya kreması",
       "Kestane şekeri",
-      "Ev yapımı brownie"
+      "Brownie"
     ],
     "configurable": true,
     "baseId": "brussels-waffle",
@@ -435,10 +435,10 @@ export const catalogue: CatalogueItem[] = [
       "Fındık",
       "Ceviz",
       "Haribo",
-      "Ev yapımı süt reçeli",
+      "Süt reçeli",
       "Magnolya kreması",
       "Kestane şekeri",
-      "Ev yapımı brownie"
+      "Brownie"
     ],
     "configurable": true,
     "baseId": "brussels-large",
@@ -479,7 +479,7 @@ export const catalogue: CatalogueItem[] = [
       "Antep fıstığı"
     ],
     "selectableIngredients": [],
-    "recipeNote": "Bazı şubelerde taze meyveli sunulur. Servis içeriği şubede teyit edilir.",
+    "recipeNote": "Bazı şubelerde meyveli sunulur. Servis içeriği şubede teyit edilir.",
     "configurable": false,
     "recipeCertainty": "branch-reference",
     "recipeSourceUrls": [
@@ -502,7 +502,7 @@ export const catalogue: CatalogueItem[] = [
       "Beyaz çikolata"
     ],
     "selectableIngredients": [],
-    "recipeNote": "Krep rulo içinde hazırlanır; taze meyve kullanımı ve servis içeriği şubeye göre değişebilir.",
+    "recipeNote": "Krep rulo içinde hazırlanır; meyve kullanımı ve servis içeriği şubeye göre değişebilir.",
     "configurable": false,
     "recipeCertainty": "branch-reference",
     "recipeSourceUrls": [
@@ -540,10 +540,10 @@ export const catalogue: CatalogueItem[] = [
       "Fındık",
       "Ceviz",
       "Haribo",
-      "Ev yapımı süt reçeli",
+      "Süt reçeli",
       "Magnolya kreması",
       "Kestane şekeri",
-      "Ev yapımı brownie"
+      "Brownie"
     ],
     "recipeNote": "Pembe servis kabında sunulur.",
     "configurable": true,
@@ -580,10 +580,10 @@ export const catalogue: CatalogueItem[] = [
       "Fındık",
       "Ceviz",
       "Haribo",
-      "Ev yapımı süt reçeli",
+      "Süt reçeli",
       "Magnolya kreması",
       "Kestane şekeri",
-      "Ev yapımı brownie"
+      "Brownie"
     ],
     "recipeNote": "Pembe servis kabında sunulur.",
     "configurable": true,
@@ -592,12 +592,12 @@ export const catalogue: CatalogueItem[] = [
   },
   {
     "id": "brownie-bowl",
-    "description": "Kâsenin tabanında Belçika çikolatalı brownie parçaları var. Üstüne çikolata ve meyve seçebilirsin.",
+    "description": "Kâsenin tabanında çikolatalı brownie parçaları var. Üstüne çikolata ve meyve seçebilirsin.",
     "name": "Brownie Bowl",
     "category": "bowl",
     "price": 390,
     "coreIngredients": [
-      "Belçika çikolatalı brownie parçaları"
+      "Çikolatalı brownie parçaları"
     ],
     "selectableIngredients": [
       "Çikolata",
@@ -615,14 +615,14 @@ export const catalogue: CatalogueItem[] = [
   },
   {
     "id": "spoonfull-bowl",
-    "description": "Pastacı kremasıyla Belçika çikolatası aynı kaşıkta. Tabanı şubeye göre kek veya brownie.",
+    "description": "Pastacı kremasıyla çikolata aynı kaşıkta. Tabanı şubeye göre kek veya brownie.",
     "name": "Spoonfull Bowl",
     "category": "bowl",
     "price": 420,
     "coreIngredients": [
       "Kek veya brownie parçaları",
       "Pastacı kreması",
-      "Belçika çikolatası"
+      "Çikolata"
     ],
     "selectableIngredients": [
       "Meyve",
@@ -729,13 +729,13 @@ export const catalogue: CatalogueItem[] = [
   },
   {
     "id": "brownie-box",
-    "description": "Belçika çikolatalı brownie ve yanında çikolata sosu. Eşlik eden meyve şubeye göre değişir.",
+    "description": "Çikolatalı brownie ve yanında çikolata sosu. Eşlik eden meyve şubeye göre değişir.",
     "name": "Brownie Box",
     "category": "box",
     "price": 850,
     "portion": "2 kişilik",
     "coreIngredients": [
-      "Belçika çikolatalı brownie",
+      "Çikolatalı brownie",
       "Muz",
       "Çilek"
     ],
@@ -811,7 +811,7 @@ export const catalogue: CatalogueItem[] = [
     "selectableIngredients": [
       "Çikolata"
     ],
-    "recipeNote": "Taze meyveler çikolata soslarıyla sunulur. Sos çeşitleri ve servis içeriği şubede teyit edilir.",
+    "recipeNote": "Meyveler çikolata soslarıyla sunulur. Sos çeşitleri ve servis içeriği şubede teyit edilir.",
     "configurable": false,
     "recipeCertainty": "branch-reference",
     "recipeSourceUrls": [
@@ -933,7 +933,7 @@ export const catalogue: CatalogueItem[] = [
       "Ekstra kaşar peyniri",
       "Ekstra tereyağı"
     ],
-    "recipeNote": "Sade patates tabanı. İlave malzemelerin kapsamı ve olası fiyat farkları şubede teyit edilir.",
+    "recipeNote": "Sade patates tabanı. Ekstra kumpir malzemesi 50 ₺.",
     "configurable": true,
     "baseId": "plain-kumpir",
     "recipeCertainty": "brand-general",
@@ -963,7 +963,7 @@ export const catalogue: CatalogueItem[] = [
       "Ekstra kaşar peyniri",
       "Ekstra tereyağı"
     ],
-    "recipeNote": "Tereyağı ve kaşarla karıştırılan patates, seçilen malzemelerle tamamlanır. Dahil malzemeler ve olası farklar şubede teyit edilir.",
+    "recipeNote": "Tereyağı ve kaşarla karıştırılan patates, seçilen malzemelerle tamamlanır. Ekstra kumpir malzemesi 50 ₺.",
     "configurable": true,
     "baseId": "granny-kumpir",
     "recipeCertainty": "brand-general",

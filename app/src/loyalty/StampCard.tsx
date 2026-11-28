@@ -18,12 +18,12 @@ export function useStampBook(open:boolean){
  },[])
  useEffect(()=>{
   mounted.current=true
+  if(!open)return ()=>{mounted.current=false}
   void refresh()
   const onVisible=()=>{if(document.visibilityState==='visible')void refresh()}
   document.addEventListener('visibilitychange',onVisible)
   return ()=>{mounted.current=false;document.removeEventListener('visibilitychange',onVisible)}
- },[refresh])
- useEffect(()=>{if(open)void refresh()},[open,refresh])
+ },[open,refresh])
  const accept=(latest:Book)=>{version.current+=1;setBook(latest);setError('')}
  return {book,error,refresh,accept}
 }
@@ -47,7 +47,7 @@ export function StampCard({initialCode,wallet}:{initialCode:string;wallet:Return
     <img className="granny-posy" src="/assets/world/granny-posy.webp" width="70" height="70" alt=""/>
    </header>
    <div className="stamp-row" aria-hidden="true">{[0,1,2,3].map(i=><span className={i<count?'stamped':''} key={i}>{i<count?<img src="/assets/waffle-stamp.webp" alt=""/>:i+1}</span>)}</div>
-   <p>{!book?'Fişindeki damga kodunu bu karta ekleyebilirsin.':book.amount?('Dört damgada '+book.amount+' ₺ Waffle veya Bowl ikramı.'):'Şube damga toplamayı açtığında fişindeki kodu buraya ekleyebilirsin.'}</p>
+   <p>{!book?'Fişindeki damga kodunu bu karta ekleyebilirsin.':book.amount?('Dört damgada '+book.amount+' ₺ değerinde ikram. Yeni bir Waffle veya Bowl fişinde kullanabilirsin.'):'Şube damga toplamayı açtığında fişindeki kodu buraya ekleyebilirsin.'}</p>
    {book&&book.rewards.length>0&&<strong>{book.rewards.length} kullanılabilir ikramın var.</strong>}
   </article>
   {book?.rewards.map(r=><div key={r.code} className="gift-slip"><button onClick={()=>setShown(shown===r.code?'':r.code)}>{r.amount} ₺ ikramı kasaya göster</button>{shown===r.code&&<div><QRCodeSVG value={location.origin+'/kasa#ikram='+r.code} size={132} marginSize={4}/><b>{displayCode(r.code)}</b><p>Yeni bir Waffle veya Bowl fişinde kasiyere göster.</p></div>}</div>)}
@@ -55,7 +55,7 @@ export function StampCard({initialCode,wallet}:{initialCode:string;wallet:Return
   {message&&<p role="status">{message}</p>}{error&&<div role="status"><p>{error}</p><button onClick={()=>void refresh()}>Yeniden dene</button></div>}
   {book&&book.categories.length>0&&<div className="flavour-pass"><h4>Lezzet pasaportum</h4>{Object.entries(categoryLabels).map(([id,label])=><span className={book.categories.includes(id)?'earned':''} key={id}>{book.categories.includes(id)?'✓ ':''}{label}</span>)}</div>}
   {book&&<details className="club-fold"><summary>Ziyaretlerim ve ikramlarım</summary>
-   <p>{book.amount?('Her ödenmiş fişe bir damga eklenir. Sonraki ikramına '+(4-count)+' damga kaldı. Dördüncü damgada kazandığın tutarı yeni bir Waffle veya Bowl fişinde kullanabilirsin.'):'Şube ikram tutarını kaydettiğinde program açılır.'}</p>
+   <p>{book.amount?('Kasada düzenlenen her damga kodu bir ödenmiş fişe aittir ve bir kez kullanılabilir. Sonraki ikramına '+(4-count)+' damga kaldı. Dördüncü damgada kazandığın tutarı yeni bir Waffle veya Bowl fişinde kullanabilirsin.'):'Şube ikram tutarını kaydettiğinde program açılır.'}</p>
    {book.history?.length?<ol className="club-history">{book.history.map((v,i)=><li key={i}><span><strong>{categoryLabels[v.category]||v.category}</strong><small>{new Date(v.time).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Istanbul'})}</small></span><b>{v.redeemed?v.redeemed+' ₺ ikram kullanıldı':v.earned?'Damga + '+v.earned+' ₺ ikram':'+1 damga'}</b></li>)}</ol>:<p>İlk fişini eklediğinde ziyaretin burada görünecek.</p>}
   </details>}
  </section>
